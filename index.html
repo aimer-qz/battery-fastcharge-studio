@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battery Fast-Charge Studio | 动力电池快充帕累托优化引擎</title>
+    <style>
+        :root {
+            --bg-canvas: #090C10;
+            --bg-card: #11161F;
+            --bg-card-hover: #161D29;
+            --border-light: rgba(255, 255, 255, 0.07);
+
+            --color-emerald: #10B981;
+            --color-amber: #F59E0B;
+            --color-sky: #38BDF8;
+            --color-rose: #F43F5E;
+
+            --text-main: #F8FAFC;
+            --text-sec: #94A3B8;
+            --text-muted: #64748B;
+
+            --radius-lg: 14px;
+            --radius-md: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            font-variant-numeric: tabular-nums;
+            user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            height: 62px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 22px;
+            background-color: var(--bg-canvas);
+            flex-shrink: 0;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--color-emerald);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--color-emerald);
+            flex-shrink: 0;
+        }
+
+        .version-badge {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-sky);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: nowrap;
+        }
+
+        .segment-control {
+            display: flex;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 3px;
+        }
+
+        .segment-btn {
+            padding: 5px 14px;
+            border-radius: 16px;
+            font-size: 12.5px;
+            color: var(--text-sec);
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .segment-btn.active {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--color-emerald);
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-export {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-sec);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .btn-export:hover {
+            color: var(--text-main);
+            border-color: var(--text-muted);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 16px 22px;
+            gap: 14px;
+            min-height: 0;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            min-height: 84px;
+            flex-shrink: 0;
+            min-width: 0;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-width: 0;
+        }
+
+        .kpi-card {
+            padding: 13px 16px;
+            justify-content: center;
+        }
+
+        .kpi-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            min-width: 0;
+        }
+
+        .kpi-title {
+            font-size: 12px;
+            color: var(--text-sec);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+        }
+
+        .kpi-value {
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            line-height: 1.1;
+        }
+
+        .kpi-unit {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .kpi-badge {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--color-emerald);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .kpi-badge.warn {
+            background: rgba(244, 63, 94, 0.16);
+            color: var(--color-rose);
+        }
+        .kpi-badge.sky {
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--color-sky);
+        }
+
+        .workspace {
+            flex: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2.05fr);
+            gap: 16px;
+            min-height: 0;
+            min-width: 0;
+        }
+
+        .col-left, .col-right {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-height: 0;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .preset-card {
+            padding: 15px 18px;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-sec);
+        }
+
+        .preset-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .btn-preset {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-light);
+            color: var(--text-sec);
+            border-radius: 10px;
+            padding: 9px 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+        .btn-preset:hover {
+            background: var(--bg-card-hover);
+            color: var(--text-main);
+        }
+        .btn-preset.active {
+            border-color: rgba(16, 185, 129, 0.55);
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--color-emerald);
+            font-weight: 600;
+        }
+        .btn-preset span.sub {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .controls-card {
+            flex: 1;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            gap: 8px;
+            min-height: 0;
+        }
+
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-sec);
+            gap: 8px;
+        }
+        .slider-val {
+            color: var(--text-main);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            outline: none;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            border: 2px solid var(--bg-card);
+        }
+
+        .cell-spec-note {
+            font-size: 11px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-light);
+            padding-top: 8px;
+            line-height: 1.45;
+        }
+
+        .chart-container {
+            flex: 1;
+            position: relative;
+            min-height: 0;
+            min-width: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .chart-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+            min-width: 0;
+        }
+
+        .canvas-wrap {
+            flex: 1;
+            position: relative;
+            min-height: 0;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: crosshair;
+        }
+
+        .legend-inline {
+            display: flex;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-sec);
+            flex-wrap: wrap;
+        }
+        .legend-item { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+        .legend-color { width: 10px; height: 4px; border-radius: 2px; }
+
+        .chart-tooltip {
+            position: absolute;
+            background: rgba(17, 22, 31, 0.96);
+            border: 1px solid var(--border-light);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            color: var(--text-sec);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s;
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            white-space: nowrap;
+        }
+        .tt-row { display: flex; justify-content: space-between; gap: 14px; margin-top: 3px; }
+        .tt-val { color: var(--text-main); font-weight: 600; }
+
+        @media (max-width: 1150px) {
+            .header { padding: 0 14px; }
+            .main-content { padding: 12px 14px; }
+            .segment-btn { padding: 4px 10px; font-size: 12px; }
+            .btn-export { padding: 5px 10px; font-size: 12px; }
+            .kpi-value { font-size: 22px; }
+            .kpi-badge { font-size: 10.5px; padding: 2px 6px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="status-dot" id="hdr-dot"></div>
+            Battery Fast-Charge Studio
+            <span class="version-badge">50 Ah 1-RC + 热-老化耦合</span>
+        </div>
+        <div class="header-actions">
+            <div class="segment-control" id="temp-tabs">
+                <div class="segment-btn" data-temp="15">❄ 15°C</div>
+                <div class="segment-btn active" data-temp="25">🌤 25°C</div>
+                <div class="segment-btn" data-temp="35">☀ 35°C</div>
+            </div>
+            <button class="btn-export" onclick="exportData()">导出 JSON</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- 4 枚实时 KPI 卡 -->
+        <div class="kpi-row">
+            <div class="card kpi-card">
+                <div class="kpi-head">
+                    <div class="kpi-title">10% → 80% 充电耗时</div>
+                    <div class="kpi-badge" id="kpi-time-badge">vs 1C -50.7%</div>
+                </div>
+                <div class="kpi-value"><span id="kpi-time">20.72</span> <span class="kpi-unit">min</span></div>
+            </div>
+            <div class="card kpi-card">
+                <div class="kpi-head">
+                    <div class="kpi-title">电芯峰值温度</div>
+                    <div class="kpi-badge" id="kpi-temp-badge">≤ 45.0°C 安全</div>
+                </div>
+                <div class="kpi-value"><span id="kpi-temp">43.56</span> <span class="kpi-unit">°C</span></div>
+            </div>
+            <div class="card kpi-card">
+                <div class="kpi-head">
+                    <div class="kpi-title">最高端电压</div>
+                    <div class="kpi-badge" id="kpi-volt-badge">≤ 4.25V 安全</div>
+                </div>
+                <div class="kpi-value"><span id="kpi-volt">4.249</span> <span class="kpi-unit">V</span></div>
+            </div>
+            <div class="card kpi-card">
+                <div class="kpi-head">
+                    <div class="kpi-title">预计 80% SOH 循环寿命</div>
+                    <div class="kpi-badge sky" id="kpi-loss-badge">损耗 0.00665%</div>
+                </div>
+                <div class="kpi-value"><span id="kpi-cycles">3,008</span> <span class="kpi-unit">次</span></div>
+            </div>
+        </div>
+
+        <div class="workspace">
+            <!-- 左侧参数控制面板 -->
+            <div class="col-left">
+                <div class="card preset-card">
+                    <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
+                        <span>云端帕累托策略预设</span>
+                        <span style="font-size:11px;color:var(--text-muted);">12,000 组扫参提取</span>
+                    </div>
+                    <div class="preset-row" id="preset-buttons">
+                        <button class="btn-preset active" data-preset="fast">
+                            <span>⚡ 极速快充</span>
+                            <span class="sub" id="pre-fast-sub">20.7 min</span>
+                        </button>
+                        <button class="btn-preset" data-preset="balanced">
+                            <span>⚖ 均衡甜点</span>
+                            <span class="sub" id="pre-mid-sub">33.2 min</span>
+                        </button>
+                        <button class="btn-preset" data-preset="longlife">
+                            <span>🛡 长寿护航</span>
+                            <span class="sub" id="pre-slow-sub">53.7 min</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card controls-card">
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span>Stage 1 倍率 (SOC 10%→30%)</span>
+                            <span class="slider-val" id="val-c1">3.05 C (153 A)</span>
+                        </div>
+                        <input type="range" id="sl-c1" min="0.5" max="4.5" step="0.05" value="3.05">
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span>Stage 2 倍率 (SOC 30%→50%)</span>
+                            <span class="slider-val" id="val-c2">2.51 C (126 A)</span>
+                        </div>
+                        <input type="range" id="sl-c2" min="0.5" max="4.5" step="0.05" value="2.51">
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span>Stage 3 倍率 (SOC 50%→65%)</span>
+                            <span class="slider-val" id="val-c3">2.18 C (109 A)</span>
+                        </div>
+                        <input type="range" id="sl-c3" min="0.5" max="4.0" step="0.05" value="2.18">
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span>Stage 4 倍率 (SOC 65%→80%)</span>
+                            <span class="slider-val" id="val-c4">1.14 C (57 A)</span>
+                        </div>
+                        <input type="range" id="sl-c4" min="0.5" max="2.5" step="0.05" value="1.14">
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span>液冷等效散热系数 hA (W/K)</span>
+                            <span class="slider-val" id="val-ha">1.8 W/K</span>
+                        </div>
+                        <input type="range" id="sl-ha" min="0.8" max="3.5" step="0.1" value="1.8">
+                    </div>
+                    <div class="cell-spec-note">
+                        提示：可点击右上角帕累托曲线上的任意圆点，一键加载对应最优参数组合；调节倍率越过 45°C 或 4.25V 红线将实时触发超限告警。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧双 Canvas 图表区 -->
+            <div class="col-right">
+                <div class="card chart-container" style="flex: 1.0;">
+                    <div class="chart-head">
+                        <div class="card-title">12,000 组云端扫描帕累托前沿 (充电时间 vs 老化损耗)</div>
+                        <div class="legend-inline">
+                            <div class="legend-item"><div class="legend-color" style="background:var(--color-sky);"></div>云端全局前沿 (可点击)</div>
+                            <div class="legend-item"><div class="legend-color" style="background:var(--color-emerald);"></div>当前方案</div>
+                        </div>
+                    </div>
+                    <div class="canvas-wrap">
+                        <canvas id="chart-pareto"></canvas>
+                        <div class="chart-tooltip" id="tt-pareto"></div>
+                    </div>
+                </div>
+
+                <div class="card chart-container" style="flex: 1.25;">
+                    <div class="chart-head">
+                        <div class="card-title">10% → 80% 瞬态热-电双轴响应曲线</div>
+                        <div class="legend-inline">
+                            <div class="legend-item"><div class="legend-color" style="background:var(--color-amber);"></div>电芯温度 °C</div>
+                            <div class="legend-item"><div class="legend-color" style="background:var(--color-sky);"></div>端电压 V</div>
+                            <div class="legend-item"><div class="legend-color" style="background:rgba(16,185,129,0.35);"></div>阶梯倍率 C</div>
+                        </div>
+                    </div>
+                    <div class="canvas-wrap">
+                        <canvas id="chart-trace"></canvas>
+                        <div class="chart-tooltip" id="tt-trace"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+<script>
+// ================= 云端 12,000 组扫描全局帕累托前沿数据 (严格来自 data/battery_pareto_12k.json) =================
+const CLOUD_PARETO = {
+  "15":[{"t":20.94,"l":0.00567,"T":40.77,"V":4.2492,"c":[3.071,3.354,1.968,1.009]},{"t":21.6,"l":0.00557,"T":39.64,"V":4.2399,"c":[3.032,3.163,2.203,0.916]},{"t":21.78,"l":0.00543,"T":39.99,"V":4.2426,"c":[2.973,3.268,1.908,0.958]},{"t":21.81,"l":0.00524,"T":35.88,"V":4.2455,"c":[3.632,2.353,2.095,0.977]},{"t":22.17,"l":0.0051,"T":37.2,"V":4.2435,"c":[3.19,2.718,1.924,0.957]},{"t":22.51,"l":0.00501,"T":34.58,"V":4.247,"c":[3.488,2.206,2.171,0.944]},{"t":23.17,"l":0.00472,"T":35.18,"V":4.2449,"c":[3.143,2.443,1.777,0.954]},{"t":23.34,"l":0.00453,"T":35.88,"V":4.2481,"c":[2.348,2.916,1.824,0.98]},{"t":24.29,"l":0.00432,"T":33.8,"V":4.2474,"c":[2.84,2.365,1.582,0.963]},{"t":24.41,"l":0.00414,"T":31.56,"V":4.2413,"c":[2.652,2.081,1.969,0.933]},{"t":25.05,"l":0.00393,"T":31.36,"V":4.2435,"c":[2.22,2.258,1.865,0.942]},{"t":26.25,"l":0.00362,"T":29.36,"V":4.2452,"c":[2.236,1.813,1.885,0.947]},{"t":26.4,"l":0.00354,"T":29.98,"V":4.2468,"c":[1.967,1.823,2.038,0.961]},{"t":26.7,"l":0.00353,"T":28.89,"V":4.2446,"c":[2.082,1.862,1.809,0.938]},{"t":27.71,"l":0.0035,"T":28.13,"V":4.2483,"c":[2.491,1.723,1.392,0.949]},{"t":28.06,"l":0.00347,"T":28.52,"V":4.2418,"c":[2.359,1.81,1.387,0.909]},{"t":28.36,"l":0.00338,"T":28.29,"V":4.2319,"c":[1.878,1.943,1.696,0.854]},{"t":28.37,"l":0.00328,"T":28.07,"V":4.2465,"c":[1.749,1.965,1.538,0.942]},{"t":28.73,"l":0.00326,"T":27.23,"V":4.2381,"c":[1.873,1.795,1.619,0.891]},{"t":30.06,"l":0.00305,"T":26.74,"V":4.2404,"c":[1.574,1.671,1.677,0.904]},{"t":30.56,"l":0.00304,"T":25.85,"V":4.2437,"c":[1.906,1.599,1.298,0.913]},{"t":30.86,"l":0.00295,"T":25.29,"V":4.2443,"c":[1.65,1.522,1.519,0.919]},{"t":31.76,"l":0.0029,"T":25.82,"V":4.2356,"c":[1.462,1.575,1.605,0.867]},{"t":31.94,"l":0.00286,"T":25.33,"V":4.2465,"c":[1.485,1.661,1.293,0.927]},{"t":32.04,"l":0.00284,"T":24.0,"V":4.2463,"c":[1.722,1.329,1.412,0.927]},{"t":32.82,"l":0.00282,"T":24.51,"V":4.2326,"c":[1.546,1.527,1.368,0.845]},{"t":32.96,"l":0.00279,"T":24.59,"V":4.2378,"c":[1.37,1.562,1.433,0.877]},{"t":33.16,"l":0.00276,"T":23.81,"V":4.2415,"c":[1.54,1.433,1.29,0.897]},{"t":33.53,"l":0.00271,"T":23.55,"V":4.248,"c":[1.477,1.414,1.235,0.932]},{"t":33.89,"l":0.00268,"T":22.72,"V":4.2492,"c":[1.584,1.275,1.229,0.938]},{"t":34.28,"l":0.00267,"T":23.56,"V":4.238,"c":[1.426,1.317,1.389,0.873]},{"t":34.33,"l":0.00266,"T":23.48,"V":4.245,"c":[1.415,1.422,1.188,0.914]},{"t":34.83,"l":0.00262,"T":23.03,"V":4.2473,"c":[1.41,1.362,1.152,0.927]},{"t":36.37,"l":0.00257,"T":22.79,"V":4.2308,"c":[1.362,1.34,1.167,0.825]},{"t":36.66,"l":0.00255,"T":23.28,"V":4.2383,"c":[1.187,1.46,1.124,0.871]},{"t":36.72,"l":0.00252,"T":21.68,"V":4.2452,"c":[1.485,1.099,1.151,0.909]},{"t":36.73,"l":0.00251,"T":22.37,"V":4.2491,"c":[1.124,1.346,1.195,0.937]},{"t":37.09,"l":0.00248,"T":21.69,"V":4.2477,"c":[1.287,1.144,1.192,0.923]},{"t":37.24,"l":0.00247,"T":21.77,"V":4.2473,"c":[1.233,1.232,1.122,0.923]},{"t":37.44,"l":0.00246,"T":21.54,"V":4.2485,"c":[1.204,1.205,1.15,0.928]},{"t":38.29,"l":0.00243,"T":21.85,"V":4.2426,"c":[1.089,1.234,1.199,0.895]},{"t":38.7,"l":0.00241,"T":21.88,"V":4.2479,"c":[1.045,1.176,1.234,0.927]},{"t":39.55,"l":0.00238,"T":21.82,"V":4.2497,"c":[1.085,1.277,0.954,0.931]},{"t":40.07,"l":0.00235,"T":20.41,"V":4.2458,"c":[1.22,1.02,1.048,0.909]},{"t":40.26,"l":0.00234,"T":21.01,"V":4.247,"c":[1.046,1.089,1.13,0.917]},{"t":40.71,"l":0.00233,"T":20.35,"V":4.2458,"c":[1.257,0.98,0.999,0.906]},{"t":41.41,"l":0.0023,"T":20.75,"V":4.2456,"c":[1.036,1.134,0.966,0.907]},{"t":42.19,"l":0.00228,"T":20.64,"V":4.2377,"c":[1.055,1.114,0.942,0.857]},{"t":42.96,"l":0.00226,"T":19.89,"V":4.2302,"c":[1.136,0.98,0.987,0.814]},{"t":43.2,"l":0.00225,"T":19.91,"V":4.2453,"c":[1.18,0.888,0.943,0.9]},{"t":43.78,"l":0.00222,"T":19.38,"V":4.2471,"c":[1.073,0.929,0.918,0.91]},{"t":44.6,"l":0.0022,"T":19.43,"V":4.2428,"c":[1.029,0.904,0.947,0.885]},{"t":45.61,"l":0.00219,"T":19.52,"V":4.2323,"c":[1.114,0.84,0.934,0.823]},{"t":46.04,"l":0.00217,"T":19.23,"V":4.2323,"c":[1.03,0.915,0.87,0.823]},{"t":47.71,"l":0.00216,"T":19.42,"V":4.2126,"c":[1.058,0.938,0.825,0.709]},{"t":48.34,"l":0.00214,"T":19.53,"V":4.2184,"c":[1.117,0.877,0.765,0.739]},{"t":48.73,"l":0.00213,"T":19.15,"V":4.2193,"c":[1.048,0.89,0.765,0.746]},{"t":50.28,"l":0.00209,"T":19.07,"V":4.2162,"c":[1.035,0.801,0.791,0.728]},{"t":52.12,"l":0.00207,"T":18.91,"V":4.2051,"c":[1.009,0.848,0.718,0.664]}],
+  "25":[{"t":20.72,"l":0.00665,"T":43.56,"V":4.2488,"c":[3.053,2.513,2.18,1.135]},{"t":21.7,"l":0.00632,"T":42.65,"V":4.2412,"c":[3.056,2.178,2.277,1.072]},{"t":21.86,"l":0.00606,"T":42.82,"V":4.2435,"c":[2.563,2.336,2.327,1.09]},{"t":22.04,"l":0.00598,"T":42.79,"V":4.2441,"c":[2.324,2.495,2.279,1.096]},{"t":22.79,"l":0.00566,"T":41.92,"V":4.2448,"c":[2.209,2.265,2.312,1.096]},{"t":23.54,"l":0.00565,"T":40.73,"V":4.246,"c":[2.78,2.2,1.626,1.085]},{"t":23.82,"l":0.00559,"T":41.1,"V":4.2297,"c":[2.33,2.284,2.118,0.981]},{"t":24.01,"l":0.00551,"T":39.08,"V":4.2409,"c":[2.799,1.948,1.793,1.046]},{"t":24.22,"l":0.00545,"T":39.5,"V":4.2336,"c":[2.634,1.95,1.985,1.001]},{"t":24.51,"l":0.00523,"T":39.12,"V":4.2386,"c":[2.168,2.164,1.888,1.032]},{"t":24.7,"l":0.00513,"T":38.58,"V":4.2417,"c":[2.15,2.099,1.835,1.054]},{"t":25.1,"l":0.00507,"T":38.61,"V":4.2407,"c":[2.184,2.103,1.693,1.041]},{"t":25.64,"l":0.0049,"T":38.55,"V":4.238,"c":[1.934,1.96,1.97,1.028]},{"t":26.02,"l":0.00481,"T":36.58,"V":4.2468,"c":[2.297,1.756,1.602,1.077]},{"t":26.8,"l":0.00465,"T":35.8,"V":4.2483,"c":[2.252,1.66,1.509,1.084]},{"t":27.36,"l":0.00457,"T":36.04,"V":4.2373,"c":[2.024,1.765,1.57,1.007]},{"t":28.06,"l":0.00441,"T":35.69,"V":4.2381,"c":[1.718,1.808,1.606,1.016]},{"t":28.32,"l":0.0044,"T":35.09,"V":4.2358,"c":[1.972,1.588,1.583,0.997]},{"t":28.52,"l":0.00435,"T":35.97,"V":4.2421,"c":[1.711,1.864,1.403,1.036]},{"t":28.81,"l":0.00422,"T":34.98,"V":4.248,"c":[1.548,1.7,1.576,1.083]},{"t":30.51,"l":0.00403,"T":33.27,"V":4.242,"c":[1.701,1.45,1.394,1.028]},{"t":30.76,"l":0.00402,"T":33.6,"V":4.2373,"c":[1.673,1.412,1.474,0.997]},{"t":31.49,"l":0.00401,"T":34.37,"V":4.2284,"c":[1.5,1.686,1.327,0.938]},{"t":31.82,"l":0.00392,"T":33.34,"V":4.2323,"c":[1.543,1.51,1.331,0.963]},{"t":31.83,"l":0.00389,"T":33.03,"V":4.2415,"c":[1.567,1.456,1.259,1.024]},{"t":32.15,"l":0.00386,"T":33.56,"V":4.2483,"c":[1.334,1.611,1.231,1.071]},{"t":33.07,"l":0.00383,"T":32.51,"V":4.224,"c":[1.619,1.338,1.333,0.904]},{"t":33.15,"l":0.00381,"T":33.52,"V":4.2397,"c":[1.436,1.571,1.091,1.007]},{"t":33.24,"l":0.00374,"T":31.76,"V":4.2455,"c":[1.562,1.266,1.199,1.047]},{"t":33.35,"l":0.00372,"T":32.14,"V":4.2418,"c":[1.382,1.371,1.265,1.021]},{"t":33.94,"l":0.00365,"T":31.96,"V":4.2484,"c":[1.326,1.24,1.325,1.067]},{"t":34.82,"l":0.0036,"T":31.56,"V":4.2414,"c":[1.264,1.303,1.231,1.02]},{"t":35.03,"l":0.00358,"T":31.31,"V":4.2481,"c":[1.341,1.253,1.12,1.059]},{"t":36.5,"l":0.00348,"T":30.83,"V":4.2466,"c":[1.264,1.2,1.073,1.044]},{"t":37.44,"l":0.00345,"T":31.2,"V":4.2334,"c":[1.183,1.278,1.057,0.957]},{"t":37.59,"l":0.00343,"T":30.27,"V":4.2373,"c":[1.313,1.103,1.073,0.981]},{"t":37.84,"l":0.0034,"T":30.22,"V":4.2425,"c":[1.265,1.104,1.044,1.015]},{"t":38.16,"l":0.00339,"T":30.89,"V":4.2402,"c":[1.056,1.154,1.206,1.008]},{"t":38.62,"l":0.00337,"T":30.63,"V":4.231,"c":[1.128,1.116,1.167,0.943]},{"t":39.57,"l":0.00333,"T":29.82,"V":4.2335,"c":[1.245,1.047,0.992,0.956]},{"t":40.15,"l":0.00332,"T":30.34,"V":4.2195,"c":[1.083,1.166,1.071,0.866]},{"t":40.38,"l":0.00329,"T":30.1,"V":4.2238,"c":[1.138,1.115,1.001,0.892]},{"t":40.4,"l":0.00327,"T":29.87,"V":4.2363,"c":[1.048,1.097,1.022,0.977]},{"t":41.17,"l":0.00326,"T":29.96,"V":4.2262,"c":[1.001,1.113,1.06,0.906]},{"t":41.74,"l":0.00324,"T":29.91,"V":4.2192,"c":[1.092,1.095,0.962,0.862]},{"t":42.54,"l":0.00321,"T":29.57,"V":4.221,"c":[1.173,1.023,0.879,0.87]},{"t":42.83,"l":0.00319,"T":29.67,"V":4.2204,"c":[1.098,1.055,0.885,0.868]},{"t":43.07,"l":0.00317,"T":29.06,"V":4.2262,"c":[1.131,0.906,0.968,0.906]},{"t":43.83,"l":0.00314,"T":29.05,"V":4.2234,"c":[1.026,0.97,0.935,0.888]},{"t":45.3,"l":0.00309,"T":28.71,"V":4.2273,"c":[1.01,0.877,0.912,0.911]},{"t":46.05,"l":0.00308,"T":28.84,"V":4.2246,"c":[1.089,0.803,0.898,0.893]},{"t":47.38,"l":0.00303,"T":28.54,"V":4.2167,"c":[1.031,0.803,0.89,0.841]},{"t":48.25,"l":0.00302,"T":28.54,"V":4.2027,"c":[1.029,0.881,0.823,0.748]},{"t":49.0,"l":0.00301,"T":28.66,"V":4.2008,"c":[1.006,0.909,0.772,0.735]},{"t":50.92,"l":0.00298,"T":28.79,"V":4.1869,"c":[1.079,0.821,0.797,0.647]},{"t":53.73,"l":0.00293,"T":28.43,"V":4.1815,"c":[1.006,0.864,0.679,0.613]}],
+  "35":[{"t":26.19,"l":0.00623,"T":44.59,"V":4.2457,"c":[2.111,1.594,1.64,1.194]},{"t":27.45,"l":0.00604,"T":44.97,"V":4.2465,"c":[1.957,1.787,1.272,1.191]},{"t":28.22,"l":0.0058,"T":44.48,"V":4.2442,"c":[1.447,1.735,1.662,1.183]},{"t":28.4,"l":0.00574,"T":43.08,"V":4.2466,"c":[1.83,1.447,1.492,1.196]},{"t":28.51,"l":0.00571,"T":43.56,"V":4.2447,"c":[1.635,1.542,1.56,1.179]},{"t":29.93,"l":0.00569,"T":43.58,"V":4.214,"c":[1.724,1.58,1.527,0.945]},{"t":29.95,"l":0.00551,"T":42.24,"V":4.2493,"c":[1.752,1.404,1.266,1.205]},{"t":30.52,"l":0.00542,"T":42.63,"V":4.2443,"c":[1.353,1.577,1.413,1.172]},{"t":31.07,"l":0.00539,"T":42.33,"V":4.2384,"c":[1.672,1.441,1.188,1.124]},{"t":31.33,"l":0.00535,"T":42.73,"V":4.236,"c":[1.46,1.573,1.225,1.102]},{"t":31.64,"l":0.0053,"T":42.4,"V":4.2318,"c":[1.355,1.483,1.417,1.078]},{"t":32.29,"l":0.00517,"T":41.49,"V":4.2456,"c":[1.384,1.384,1.232,1.175]},{"t":32.62,"l":0.00516,"T":41.8,"V":4.232,"c":[1.404,1.301,1.391,1.075]},{"t":32.91,"l":0.00515,"T":41.87,"V":4.2317,"c":[1.246,1.457,1.345,1.076]},{"t":33.08,"l":0.00511,"T":40.72,"V":4.2424,"c":[1.554,1.176,1.225,1.151]},{"t":33.26,"l":0.00509,"T":40.69,"V":4.2454,"c":[1.537,1.144,1.238,1.169]},{"t":34.17,"l":0.00506,"T":41.59,"V":4.2182,"c":[1.31,1.422,1.236,0.967]},{"t":34.36,"l":0.00501,"T":41.1,"V":4.23,"c":[1.418,1.309,1.099,1.053]},{"t":34.61,"l":0.00497,"T":41.4,"V":4.2499,"c":[1.045,1.337,1.341,1.209]},{"t":34.96,"l":0.00494,"T":41.15,"V":4.2352,"c":[1.188,1.383,1.131,1.094]},{"t":35.52,"l":0.00492,"T":40.66,"V":4.2152,"c":[1.357,1.242,1.203,0.943]},{"t":35.61,"l":0.0049,"T":41.14,"V":4.2288,"c":[1.142,1.393,1.143,1.044]},{"t":35.77,"l":0.00488,"T":40.99,"V":4.2374,"c":[1.096,1.38,1.127,1.107]},{"t":35.95,"l":0.00482,"T":40.63,"V":4.2475,"c":[1.091,1.173,1.26,1.186]},{"t":37.04,"l":0.00481,"T":40.99,"V":4.2188,"c":[1.09,1.383,1.114,0.97]},{"t":37.54,"l":0.00479,"T":40.08,"V":4.2166,"c":[1.436,1.124,0.993,0.95]},{"t":37.66,"l":0.0047,"T":40.09,"V":4.2302,"c":[1.132,1.096,1.186,1.057]},{"t":38.59,"l":0.00468,"T":40.23,"V":4.2138,"c":[1.195,1.218,0.999,0.928]},{"t":38.62,"l":0.00463,"T":39.59,"V":4.2347,"c":[1.166,1.019,1.091,1.084]},{"t":39.7,"l":0.00461,"T":39.68,"V":4.2072,"c":[1.196,1.121,1.028,0.881]},{"t":39.95,"l":0.00458,"T":39.44,"V":4.2117,"c":[1.162,1.088,1.029,0.914]},{"t":41.11,"l":0.0045,"T":38.93,"V":4.2154,"c":[1.158,0.998,0.984,0.939]},{"t":41.33,"l":0.00449,"T":39.23,"V":4.2123,"c":[1.111,0.976,1.065,0.92]},{"t":42.01,"l":0.00447,"T":38.97,"V":4.2041,"c":[1.156,1.006,0.977,0.856]},{"t":42.86,"l":0.00444,"T":39.47,"V":4.203,"c":[1.026,1.123,0.911,0.848]},{"t":42.87,"l":0.00441,"T":38.6,"V":4.2147,"c":[1.127,0.924,0.938,0.933]},{"t":43.53,"l":0.0044,"T":38.91,"V":4.207,"c":[1.197,0.9,0.909,0.876]},{"t":44.36,"l":0.00434,"T":38.61,"V":4.2074,"c":[1.033,0.965,0.892,0.879]},{"t":45.32,"l":0.00431,"T":38.51,"V":4.2,"c":[1.034,0.948,0.882,0.828]},{"t":45.69,"l":0.0043,"T":38.51,"V":4.2027,"c":[1.11,0.868,0.864,0.845]},{"t":47.25,"l":0.00429,"T":38.94,"V":4.1872,"c":[1.204,0.803,0.893,0.732]},{"t":47.41,"l":0.00425,"T":38.5,"V":4.1932,"c":[1.109,0.88,0.789,0.778]},{"t":47.62,"l":0.00422,"T":38.21,"V":4.1974,"c":[1.042,0.854,0.824,0.806]},{"t":50.06,"l":0.00421,"T":38.47,"V":4.1691,"c":[1.067,0.935,0.808,0.606]},{"t":50.24,"l":0.00417,"T":38.11,"V":4.1734,"c":[1.006,0.879,0.853,0.637]},{"t":50.99,"l":0.00416,"T":38.29,"V":4.176,"c":[1.034,0.907,0.725,0.654]},{"t":51.81,"l":0.00413,"T":38.21,"V":4.1733,"c":[1.043,0.83,0.769,0.635]},{"t":52.36,"l":0.00412,"T":38.17,"V":4.1746,"c":[1.029,0.887,0.683,0.642]},{"t":53.6,"l":0.00407,"T":38.12,"V":4.1778,"c":[1.025,0.803,0.671,0.664]}]
+};
+
+// ================= 1-RC 等效电路 + 热模型 + 老化 ODE 仿真器 =================
+const CAP_AH = 50.0;
+const Q_CAP_AS = CAP_AH * 3600.0;
+const SOC_START = 0.10;
+const SOC_END = 0.80;
+const STAGE_BOUNDS = [0.30, 0.50, 0.65, 0.80];
+const R0_25 = 0.0022, R1 = 0.0012, TAU_RC = 30.0, C_TH = 950.0, DT = 5.0;
+const T_LIMIT_C = 45.0, V_LIMIT_V = 4.25;
+const OCV_POINTS = [[0.10,3.450],[0.20,3.550],[0.35,3.660],[0.50,3.770],[0.65,3.920],[0.80,4.080]];
+
+function interpOcv(soc) {
+    if (soc <= OCV_POINTS[0][0]) return OCV_POINTS[0][1];
+    for (let k = 0; k < OCV_POINTS.length - 1; k++) {
+        const [s0, v0] = OCV_POINTS[k];
+        const [s1, v1] = OCV_POINTS[k + 1];
+        if (soc <= s1) return v0 + (v1 - v0) * (soc - s0) / (s1 - s0);
+    }
+    return OCV_POINTS[OCV_POINTS.length - 1][1];
+}
+
+function simulateCell(cRates, tAmbC, hA) {
+    let soc = SOC_START, tempC = tAmbC, vRc = 0.0, elapsedS = 0.0;
+    let peakTempC = tempC, maxVoltV = interpOcv(soc), capLossPct = 0.0;
+    const alphaRc = Math.exp(-DT / TAU_RC);
+
+    const trace = [{ t: 0, soc: soc * 100, T: tempC, V: maxVoltV, c: cRates[0] }];
+    for (let step = 0; step < 2500; step++) {
+        if (soc >= SOC_END - 1e-9) break;
+        const cRate = soc < STAGE_BOUNDS[0] ? cRates[0] : soc < STAGE_BOUNDS[1] ? cRates[1] : soc < STAGE_BOUNDS[2] ? cRates[2] : cRates[3];
+        const I = cRate * CAP_AH;
+        const dsocFull = (I * DT) / Q_CAP_AS;
+        let stepDt = DT, stepAlpha = alphaRc, dsoc = dsocFull;
+        if (soc + dsocFull > SOC_END) {
+            stepDt = ((SOC_END - soc) * Q_CAP_AS) / I;
+            stepAlpha = Math.exp(-stepDt / TAU_RC);
+            dsoc = SOC_END - soc;
+        }
+        const tempK = tempC + 273.15;
+        const r0 = R0_25 * Math.exp(1800.0 * (1.0 / tempK - 1.0 / 298.15));
+        vRc = vRc * stepAlpha + I * R1 * (1.0 - stepAlpha);
+        const ocv = interpOcv(soc + 0.5 * dsoc);
+        const vTerm = ocv + I * r0 + vRc;
+        if (vTerm > maxVoltV) maxVoltV = vTerm;
+
+        const qGen = I * I * r0 + (vRc * vRc) / R1;
+        const qCool = hA * (tempC - tAmbC);
+        tempC += ((qGen - qCool) / C_TH) * stepDt;
+        if (tempC > peakTempC) peakTempC = tempC;
+
+        const arrh = Math.exp(-3200.0 * (1.0 / (tempC + 273.15) - 1.0 / 298.15));
+        const stress = 1.0 + 0.28 * Math.pow(cRate, 1.35);
+        let plating = 0.0;
+        if (soc > 0.60 && cRate > 2.5) {
+            plating = 0.012 * Math.pow(cRate - 2.5, 2) * ((soc - 0.60) / 0.20) * (stepDt / 60.0);
+        }
+        capLossPct += (0.0022 * arrh * stress * (dsoc / 0.70)) + plating;
+        soc += dsoc;
+        elapsedS += stepDt;
+        trace.push({ t: elapsedS / 60.0, soc: soc * 100, T: tempC, V: vTerm, c: cRate });
+    }
+    const timeMin = elapsedS / 60.0;
+    const feasible = peakTempC <= T_LIMIT_C && maxVoltV <= V_LIMIT_V;
+    return { timeMin, peakTempC, maxVoltV, capLossPct, feasible, trace };
+}
+
+const state = {
+    tAmb: 25,
+    hA: 1.8,
+    cRates: [3.053, 2.513, 2.18, 1.135],
+    preset: 'fast',
+    hoverParetoIdx: -1,
+    hoverTraceX: -1
+};
+
+let simResult = null;
+let paretoScreenPts = [];
+const $ = id => document.getElementById(id);
+
+const colors = {
+    emerald: '#10B981',
+    amber: '#F59E0B',
+    sky: '#38BDF8',
+    rose: '#F43F5E',
+    textMain: '#F8FAFC',
+    textSec: '#94A3B8',
+    gridLine: 'rgba(255,255,255,0.06)'
+};
+
+function setupCanvas(id) {
+    const canvas = $(id);
+    const ctx = canvas.getContext('2d');
+    const wrap = canvas.parentElement;
+    const cw = Math.max(200, wrap.clientWidth);
+    const ch = Math.max(120, wrap.clientHeight);
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.floor(cw * dpr);
+    canvas.height = Math.floor(ch * dpr);
+    canvas.style.width = cw + 'px';
+    canvas.style.height = ch + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { canvas, ctx, width: cw, height: ch };
+}
+
+function syncSlidersUI() {
+    state.cRates.forEach((v, idx) => {
+        const i = idx + 1;
+        $(`sl-c${i}`).value = v.toFixed(2);
+        $(`val-c${i}`).innerText = `${v.toFixed(2)} C (${Math.round(v * CAP_AH)} A)`;
+    });
+    $('sl-ha').value = state.hA.toFixed(1);
+    $('val-ha').innerText = `${state.hA.toFixed(1)} W/K`;
+}
+
+function updatePresetLabels() {
+    const front = CLOUD_PARETO[String(state.tAmb)];
+    $('pre-fast-sub').innerText = `${front[0].t.toFixed(1)} min`;
+    $('pre-mid-sub').innerText = `${front[Math.floor(front.length / 2)].t.toFixed(1)} min`;
+    $('pre-slow-sub').innerText = `${front[front.length - 1].t.toFixed(1)} min`;
+}
+
+function applyPreset(kind) {
+    const front = CLOUD_PARETO[String(state.tAmb)];
+    let chosen = front[0];
+    if (kind === 'balanced') chosen = front[Math.floor(front.length / 2)];
+    else if (kind === 'longlife') chosen = front[front.length - 1];
+    state.cRates = chosen.c.slice();
+    state.preset = kind;
+    $('preset-buttons').querySelectorAll('.btn-preset').forEach(b => {
+        b.classList.toggle('active', b.dataset.preset === kind);
+    });
+    syncSlidersUI();
+    runSim();
+}
+
+function updateKPIs() {
+    const r = simResult;
+    const savePct = ((42.0 - r.timeMin) / 42.0 * 100);
+    $('kpi-time').innerText = r.timeMin.toFixed(2);
+    $('kpi-time-badge').innerText = savePct >= 0 ? `vs 1C -${savePct.toFixed(1)}%` : `比 1C 慢 ${Math.abs(savePct).toFixed(1)}%`;
+
+    $('kpi-temp').innerText = r.peakTempC.toFixed(2);
+    const tb = $('kpi-temp-badge');
+    if (r.peakTempC <= T_LIMIT_C) {
+        tb.innerText = '≤ 45.0°C 安全';
+        tb.className = 'kpi-badge';
+    } else {
+        tb.innerText = `超温 +${(r.peakTempC - T_LIMIT_C).toFixed(1)}°C`;
+        tb.className = 'kpi-badge warn';
+    }
+
+    $('kpi-volt').innerText = r.maxVoltV.toFixed(3);
+    const vb = $('kpi-volt-badge');
+    if (r.maxVoltV <= V_LIMIT_V) {
+        vb.innerText = '≤ 4.25V 安全';
+        vb.className = 'kpi-badge';
+    } else {
+        vb.innerText = `过压 +${(r.maxVoltV - V_LIMIT_V).toFixed(3)}V`;
+        vb.className = 'kpi-badge warn';
+    }
+
+    const cycles = Math.round(20.0 / Math.max(1e-6, r.capLossPct));
+    $('kpi-cycles').innerText = cycles.toLocaleString('en-US');
+    $('kpi-loss-badge').innerText = `损耗 ${r.capLossPct.toFixed(5)}%`;
+    $('hdr-dot').style.backgroundColor = r.feasible ? colors.emerald : colors.rose;
+    $('hdr-dot').style.boxShadow = r.feasible ? `0 0 12px ${colors.emerald}` : `0 0 12px ${colors.rose}`;
+}
+
+function drawParetoChart() {
+    const { ctx, width, height } = setupCanvas('chart-pareto');
+    ctx.clearRect(0, 0, width, height);
+
+    const front = CLOUD_PARETO[String(state.tAmb)];
+    const minT = 18, maxT = Math.max(56, simResult.timeMin + 3);
+    const minL = 0.0018, maxL = Math.max(0.0072, simResult.capLossPct * 1.08);
+    const pl = 56, pr = 22, pt = 18, pb = 28;
+    const w = width - pl - pr, h = height - pt - pb;
+    const getX = t => pl + ((t - minT) / (maxT - minT)) * w;
+    const getY = l => pt + h - ((l - minL) / (maxL - minL)) * h;
+
+    ctx.strokeStyle = colors.gridLine;
+    ctx.fillStyle = colors.textSec;
+    ctx.font = '10px "PingFang SC", sans-serif';
+    ctx.textAlign = 'right';
+    for (let i = 0; i <= 4; i++) {
+        const lv = minL + (maxL - minL) * (i / 4);
+        const y = getY(lv);
+        ctx.beginPath(); ctx.moveTo(pl, y); ctx.lineTo(pl + w, y); ctx.stroke();
+        ctx.fillText(lv.toFixed(4) + '%', pl - 6, y + 3);
+    }
+
+    ctx.textAlign = 'center';
+    for (let tTick = 20; tTick <= maxT; tTick += 5) {
+        const x = getX(tTick);
+        ctx.beginPath(); ctx.moveTo(x, pt); ctx.lineTo(x, pt + h); ctx.stroke();
+        ctx.fillText(`${tTick}m`, x, pt + h + 16);
+    }
+
+    // 绘制帕累托折线
+    ctx.strokeStyle = colors.sky;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    paretoScreenPts = front.map((p, i) => {
+        const px = getX(p.t), py = getY(p.l);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+        return { x: px, y: py, data: p, idx: i };
+    });
+    ctx.stroke();
+
+    // 绘制可点击散点
+    paretoScreenPts.forEach((ptObj, i) => {
+        const hov = state.hoverParetoIdx === i;
+        ctx.fillStyle = hov ? colors.textMain : colors.sky;
+        ctx.beginPath();
+        ctx.arc(ptObj.x, ptObj.y, hov ? 5.5 : 3.2, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    // 绘制当前策略坐标指示点
+    const curX = getX(simResult.timeMin), curY = getY(simResult.capLossPct);
+    const curColor = simResult.feasible ? colors.emerald : colors.rose;
+    ctx.fillStyle = curColor;
+    ctx.beginPath(); ctx.arc(curX, curY, 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(curX, curY, 6.5, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.fillStyle = curColor;
+    ctx.font = 'bold 11px "PingFang SC", sans-serif';
+    ctx.textAlign = curX > width - 130 ? 'right' : 'left';
+    const labelOff = curX > width - 130 ? -10 : 10;
+    ctx.fillText(
+        simResult.feasible ? `当前 (${simResult.timeMin.toFixed(1)}m)` : `超限违约!`,
+        curX + labelOff,
+        Math.max(pt + 12, curY - 8)
+    );
+}
+
+function drawTraceChart() {
+    const { ctx, width, height } = setupCanvas('chart-trace');
+    ctx.clearRect(0, 0, width, height);
+
+    const tr = simResult.trace;
+    const totalT = Math.max(10, simResult.timeMin);
+    const pl = 44, pr = 46, pt = 18, pb = 28;
+    const w = width - pl - pr, h = height - pt - pb;
+
+    const minTemp = Math.min(10, state.tAmb - 2), maxTemp = Math.max(48, simResult.peakTempC + 2);
+    const minVolt = 3.40, maxVolt = Math.max(4.32, simResult.maxVoltV + 0.04);
+
+    const getX = t => pl + (t / totalT) * w;
+    const getTY = temp => pt + h - ((temp - minTemp) / (maxTemp - minTemp)) * h;
+    const getVY = v => pt + h - ((v - minVolt) / (maxVolt - minVolt)) * h;
+    const getCY = c => pt + h - (Math.min(5.0, c) / 5.0) * (h * 0.45);
+
+    ctx.strokeStyle = colors.gridLine;
+    ctx.fillStyle = colors.textSec;
+    ctx.font = '10px "PingFang SC", sans-serif';
+    ctx.textAlign = 'right';
+    for (let i = 0; i <= 4; i++) {
+        const tv = minTemp + (maxTemp - minTemp) * (i / 4);
+        const y = getTY(tv);
+        ctx.beginPath(); ctx.moveTo(pl, y); ctx.lineTo(pl + w, y); ctx.stroke();
+        ctx.fillText(`${tv.toFixed(0)}°C`, pl - 6, y + 3);
+    }
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = colors.sky;
+    for (let i = 0; i <= 4; i++) {
+        const vv = minVolt + (maxVolt - minVolt) * (i / 4);
+        ctx.fillText(`${vv.toFixed(2)}V`, pl + w + 6, getVY(vv) + 3);
+    }
+
+    // 底部 4 阶段电流倍率填充梯形背景
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+    ctx.beginPath();
+    ctx.moveTo(getX(0), pt + h);
+    tr.forEach(p => ctx.lineTo(getX(p.t), getCY(p.c)));
+    ctx.lineTo(getX(totalT), pt + h);
+    ctx.closePath();
+    ctx.fill();
+
+    // 45°C 热限虚线 & 4.25V 截止点划线
+    const yLimitT = getTY(T_LIMIT_C);
+    ctx.strokeStyle = 'rgba(244, 63, 94, 0.75)';
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(pl, yLimitT); ctx.lineTo(pl + w, yLimitT); ctx.stroke();
+    ctx.fillStyle = colors.rose;
+    ctx.textAlign = 'left';
+    ctx.fillText('45°C 警戒线', pl + 6, yLimitT - 4);
+
+    const yLimitV = getVY(V_LIMIT_V);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+    ctx.setLineDash([2, 3]);
+    ctx.beginPath(); ctx.moveTo(pl, yLimitV); ctx.lineTo(pl + w, yLimitV); ctx.stroke();
+    ctx.fillStyle = colors.sky;
+    ctx.textAlign = 'right';
+    ctx.fillText('4.25V 截止线', pl + w - 6, yLimitV - 4);
+    ctx.setLineDash([]);
+
+    // 温度曲线
+    ctx.strokeStyle = colors.amber;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    tr.forEach((p, idx) => {
+        const x = getX(p.t), y = getTY(p.T);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    // 端电压曲线
+    ctx.strokeStyle = colors.sky;
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    tr.forEach((p, idx) => {
+        const x = getX(p.t), y = getVY(p.V);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    // X 轴分钟标签
+    ctx.fillStyle = colors.textSec;
+    ctx.textAlign = 'center';
+    for (let i = 0; i <= 4; i++) {
+        const mt = totalT * (i / 4);
+        ctx.fillText(`${mt.toFixed(1)}m`, getX(mt), pt + h + 16);
+    }
+
+    // Hover 纵线
+    if (state.hoverTraceX >= pl && state.hoverTraceX <= pl + w) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(state.hoverTraceX, pt); ctx.lineTo(state.hoverTraceX, pt + h); ctx.stroke();
+        ctx.setLineDash([]);
+    }
+}
+
+function runSim() {
+    simResult = simulateCell(state.cRates, state.tAmb, state.hA);
+    updateKPIs();
+    drawParetoChart();
+    drawTraceChart();
+}
+
+function bindEvents() {
+    $('temp-tabs').addEventListener('click', e => {
+        const btn = e.target.closest('.segment-btn');
+        if (!btn) return;
+        $('temp-tabs').querySelectorAll('.segment-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.tAmb = parseInt(btn.dataset.temp, 10);
+        updatePresetLabels();
+        applyPreset(state.preset || 'fast');
+    });
+
+    $('preset-buttons').addEventListener('click', e => {
+        const btn = e.target.closest('.btn-preset');
+        if (!btn) return;
+        applyPreset(btn.dataset.preset);
+    });
+
+    [0, 1, 2, 3].forEach(idx => {
+        const sl = $(`sl-c${idx + 1}`);
+        sl.addEventListener('input', e => {
+            state.cRates[idx] = parseFloat(e.target.value);
+            state.preset = '';
+            $('preset-buttons').querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+            syncSlidersUI();
+            runSim();
+        });
+    });
+
+    $('sl-ha').addEventListener('input', e => {
+        state.hA = parseFloat(e.target.value);
+        syncSlidersUI();
+        runSim();
+    });
+
+    const pCanvas = $('chart-pareto');
+    pCanvas.addEventListener('mousemove', e => {
+        const rect = pCanvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        let bestIdx = -1, bestDist = 144;
+        paretoScreenPts.forEach((ptObj, i) => {
+            const d2 = (ptObj.x - mx) ** 2 + (ptObj.y - my) ** 2;
+            if (d2 < bestDist) { bestDist = d2; bestIdx = i; }
+        });
+        if (state.hoverParetoIdx !== bestIdx) {
+            state.hoverParetoIdx = bestIdx;
+            drawParetoChart();
+        }
+        const tt = $('tt-pareto');
+        if (bestIdx !== -1) {
+            const d = paretoScreenPts[bestIdx].data;
+            tt.style.opacity = 1;
+            tt.style.left = (mx > rect.width - 210 ? mx - 215 : mx + 14) + 'px';
+            tt.style.top = Math.max(8, my - 30) + 'px';
+            tt.innerHTML = `
+                <div style="font-weight:600;color:var(--text-main);margin-bottom:4px;">云端帕累托点 #${bestIdx + 1} (点击载入)</div>
+                <div class="tt-row"><span>充电耗时</span><span class="tt-val">${d.t.toFixed(2)} min</span></div>
+                <div class="tt-row"><span>单次衰减</span><span class="tt-val">${d.l.toFixed(5)} %</span></div>
+                <div class="tt-row"><span>峰值温度/电压</span><span class="tt-val">${d.T}°C / ${d.V.toFixed(3)}V</span></div>
+                <div class="tt-row"><span>4段倍率</span><span class="tt-val">${d.c.map(x => x.toFixed(2)+'C').join(' / ')}</span></div>
+            `;
+        } else {
+            tt.style.opacity = 0;
+        }
+    });
+    pCanvas.addEventListener('click', () => {
+        if (state.hoverParetoIdx !== -1) {
+            const chosen = paretoScreenPts[state.hoverParetoIdx].data;
+            state.cRates = chosen.c.slice();
+            state.preset = '';
+            $('preset-buttons').querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+            syncSlidersUI();
+            runSim();
+        }
+    });
+    pCanvas.addEventListener('mouseleave', () => {
+        state.hoverParetoIdx = -1;
+        $('tt-pareto').style.opacity = 0;
+        drawParetoChart();
+    });
+
+    const tCanvas = $('chart-trace');
+    tCanvas.addEventListener('mousemove', e => {
+        const rect = tCanvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        const pl = 44, pr = 46, w = rect.width - pl - pr;
+        if (mx < pl || mx > pl + w) return;
+        state.hoverTraceX = mx;
+        drawTraceChart();
+
+        const targetT = ((mx - pl) / w) * simResult.timeMin;
+        let closest = simResult.trace[0];
+        let bestDt = Infinity;
+        for (const p of simResult.trace) {
+            const diff = Math.abs(p.t - targetT);
+            if (diff < bestDt) { bestDt = diff; closest = p; }
+        }
+        const tt = $('tt-trace');
+        tt.style.opacity = 1;
+        tt.style.left = (mx > rect.width - 175 ? mx - 180 : mx + 12) + 'px';
+        tt.style.top = Math.max(10, my - 24) + 'px';
+        tt.innerHTML = `
+            <div style="font-weight:600;color:var(--text-main);margin-bottom:4px;">t = ${closest.t.toFixed(2)} min</div>
+            <div class="tt-row"><span>SOC 电量</span><span class="tt-val">${closest.soc.toFixed(1)} %</span></div>
+            <div class="tt-row"><span>电芯温度</span><span class="tt-val">${closest.T.toFixed(2)} °C</span></div>
+            <div class="tt-row"><span>端电压</span><span class="tt-val">${closest.V.toFixed(4)} V</span></div>
+            <div class="tt-row"><span>充电倍率</span><span class="tt-val">${closest.c.toFixed(2)} C</span></div>
+        `;
+    });
+    tCanvas.addEventListener('mouseleave', () => {
+        state.hoverTraceX = -1;
+        $('tt-trace').style.opacity = 0;
+        drawTraceChart();
+    });
+
+    window.addEventListener('resize', () => {
+        drawParetoChart();
+        drawTraceChart();
+    });
+}
+
+window.exportData = function() {
+    const payload = {
+        cell_spec: "50Ah High-Nickel 1-RC + Lumped Thermal + Arrhenius/Plating",
+        ambient_temp_c: state.tAmb,
+        cooling_hA_w_per_k: state.hA,
+        c_rates: state.cRates,
+        summary: {
+            charge_time_min: Number(simResult.timeMin.toFixed(2)),
+            peak_temp_c: Number(simResult.peakTempC.toFixed(2)),
+            max_voltage_v: Number(simResult.maxVoltV.toFixed(4)),
+            cap_loss_pct: Number(simResult.capLossPct.toFixed(5)),
+            feasible: simResult.feasible
+        },
+        trace: simResult.trace
+    };
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+    const a = document.createElement('a');
+    a.setAttribute("href", dataStr);
+    a.setAttribute("download", `battery_fastcharge_${state.tAmb}C.json`);
+    a.click();
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    bindEvents();
+    updatePresetLabels();
+    applyPreset('fast');
+});
+</script>
+</body>
+</html>

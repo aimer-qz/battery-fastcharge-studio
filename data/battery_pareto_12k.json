@@ -1,0 +1,2342 @@
+{
+  "task": "track_b_battery_fastcharge_pareto",
+  "shards": 150,
+  "total_samples": 12000,
+  "cell_spec": {
+    "capacity_ah": 50.0,
+    "soc_window": [
+      0.1,
+      0.8
+    ],
+    "temp_limit_c": 45.0,
+    "voltage_limit_v": 4.25
+  },
+  "by_ambient_c": {
+    "15": {
+      "total_evaluated": 4050,
+      "feasible_count": 1246,
+      "feasible_rate_pct": 30.77,
+      "global_pareto_count": 59,
+      "fastest_feasible_min": 20.94,
+      "lowest_loss_pct": 0.00207,
+      "global_pareto_front": [
+        {
+          "c_rates": [
+            3.071,
+            3.354,
+            1.968,
+            1.009
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 20.94,
+          "peak_temp_c": 40.77,
+          "max_voltage_v": 4.2492,
+          "cap_loss_pct": 0.00567,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            3.032,
+            3.163,
+            2.203,
+            0.916
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 21.6,
+          "peak_temp_c": 39.64,
+          "max_voltage_v": 4.2399,
+          "cap_loss_pct": 0.00557,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.973,
+            3.268,
+            1.908,
+            0.958
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 21.78,
+          "peak_temp_c": 39.99,
+          "max_voltage_v": 4.2426,
+          "cap_loss_pct": 0.00543,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            3.632,
+            2.353,
+            2.095,
+            0.977
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 21.81,
+          "peak_temp_c": 35.88,
+          "max_voltage_v": 4.2455,
+          "cap_loss_pct": 0.00524,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            3.19,
+            2.718,
+            1.924,
+            0.957
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 22.17,
+          "peak_temp_c": 37.2,
+          "max_voltage_v": 4.2435,
+          "cap_loss_pct": 0.0051,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            3.488,
+            2.206,
+            2.171,
+            0.944
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 22.51,
+          "peak_temp_c": 34.58,
+          "max_voltage_v": 4.247,
+          "cap_loss_pct": 0.00501,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            3.143,
+            2.443,
+            1.777,
+            0.954
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 23.17,
+          "peak_temp_c": 35.18,
+          "max_voltage_v": 4.2449,
+          "cap_loss_pct": 0.00472,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.348,
+            2.916,
+            1.824,
+            0.98
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 23.34,
+          "peak_temp_c": 35.88,
+          "max_voltage_v": 4.2481,
+          "cap_loss_pct": 0.00453,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.84,
+            2.365,
+            1.582,
+            0.963
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 24.29,
+          "peak_temp_c": 33.8,
+          "max_voltage_v": 4.2474,
+          "cap_loss_pct": 0.00432,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.652,
+            2.081,
+            1.969,
+            0.933
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 24.41,
+          "peak_temp_c": 31.56,
+          "max_voltage_v": 4.2413,
+          "cap_loss_pct": 0.00414,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.22,
+            2.258,
+            1.865,
+            0.942
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 25.05,
+          "peak_temp_c": 31.36,
+          "max_voltage_v": 4.2435,
+          "cap_loss_pct": 0.00393,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.236,
+            1.813,
+            1.885,
+            0.947
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 26.25,
+          "peak_temp_c": 29.36,
+          "max_voltage_v": 4.2452,
+          "cap_loss_pct": 0.00362,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.967,
+            1.823,
+            2.038,
+            0.961
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 26.4,
+          "peak_temp_c": 29.98,
+          "max_voltage_v": 4.2468,
+          "cap_loss_pct": 0.00354,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.082,
+            1.862,
+            1.809,
+            0.938
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 26.7,
+          "peak_temp_c": 28.89,
+          "max_voltage_v": 4.2446,
+          "cap_loss_pct": 0.00353,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.491,
+            1.723,
+            1.392,
+            0.949
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 27.71,
+          "peak_temp_c": 28.13,
+          "max_voltage_v": 4.2483,
+          "cap_loss_pct": 0.0035,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.359,
+            1.81,
+            1.387,
+            0.909
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 28.06,
+          "peak_temp_c": 28.52,
+          "max_voltage_v": 4.2418,
+          "cap_loss_pct": 0.00347,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.878,
+            1.943,
+            1.696,
+            0.854
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 28.36,
+          "peak_temp_c": 28.29,
+          "max_voltage_v": 4.2319,
+          "cap_loss_pct": 0.00338,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.749,
+            1.965,
+            1.538,
+            0.942
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 28.37,
+          "peak_temp_c": 28.07,
+          "max_voltage_v": 4.2465,
+          "cap_loss_pct": 0.00328,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.873,
+            1.795,
+            1.619,
+            0.891
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 28.73,
+          "peak_temp_c": 27.23,
+          "max_voltage_v": 4.2381,
+          "cap_loss_pct": 0.00326,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.574,
+            1.671,
+            1.677,
+            0.904
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 30.06,
+          "peak_temp_c": 26.74,
+          "max_voltage_v": 4.2404,
+          "cap_loss_pct": 0.00305,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.906,
+            1.599,
+            1.298,
+            0.913
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 30.56,
+          "peak_temp_c": 25.85,
+          "max_voltage_v": 4.2437,
+          "cap_loss_pct": 0.00304,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.65,
+            1.522,
+            1.519,
+            0.919
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 30.86,
+          "peak_temp_c": 25.29,
+          "max_voltage_v": 4.2443,
+          "cap_loss_pct": 0.00295,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.462,
+            1.575,
+            1.605,
+            0.867
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 31.76,
+          "peak_temp_c": 25.82,
+          "max_voltage_v": 4.2356,
+          "cap_loss_pct": 0.0029,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.485,
+            1.661,
+            1.293,
+            0.927
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 31.94,
+          "peak_temp_c": 25.33,
+          "max_voltage_v": 4.2465,
+          "cap_loss_pct": 0.00286,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.722,
+            1.329,
+            1.412,
+            0.927
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 32.04,
+          "peak_temp_c": 24.0,
+          "max_voltage_v": 4.2463,
+          "cap_loss_pct": 0.00284,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.546,
+            1.527,
+            1.368,
+            0.845
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 32.82,
+          "peak_temp_c": 24.51,
+          "max_voltage_v": 4.2326,
+          "cap_loss_pct": 0.00282,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.37,
+            1.562,
+            1.433,
+            0.877
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 32.96,
+          "peak_temp_c": 24.59,
+          "max_voltage_v": 4.2378,
+          "cap_loss_pct": 0.00279,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.54,
+            1.433,
+            1.29,
+            0.897
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 33.16,
+          "peak_temp_c": 23.81,
+          "max_voltage_v": 4.2415,
+          "cap_loss_pct": 0.00276,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.477,
+            1.414,
+            1.235,
+            0.932
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 33.53,
+          "peak_temp_c": 23.55,
+          "max_voltage_v": 4.248,
+          "cap_loss_pct": 0.00271,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.584,
+            1.275,
+            1.229,
+            0.938
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 33.89,
+          "peak_temp_c": 22.72,
+          "max_voltage_v": 4.2492,
+          "cap_loss_pct": 0.00268,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.426,
+            1.317,
+            1.389,
+            0.873
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 34.28,
+          "peak_temp_c": 23.56,
+          "max_voltage_v": 4.238,
+          "cap_loss_pct": 0.00267,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.415,
+            1.422,
+            1.188,
+            0.914
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 34.33,
+          "peak_temp_c": 23.48,
+          "max_voltage_v": 4.245,
+          "cap_loss_pct": 0.00266,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.41,
+            1.362,
+            1.152,
+            0.927
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 34.83,
+          "peak_temp_c": 23.03,
+          "max_voltage_v": 4.2473,
+          "cap_loss_pct": 0.00262,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.362,
+            1.34,
+            1.167,
+            0.825
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 36.37,
+          "peak_temp_c": 22.79,
+          "max_voltage_v": 4.2308,
+          "cap_loss_pct": 0.00257,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.187,
+            1.46,
+            1.124,
+            0.871
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 36.66,
+          "peak_temp_c": 23.28,
+          "max_voltage_v": 4.2383,
+          "cap_loss_pct": 0.00255,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.485,
+            1.099,
+            1.151,
+            0.909
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 36.72,
+          "peak_temp_c": 21.68,
+          "max_voltage_v": 4.2452,
+          "cap_loss_pct": 0.00252,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.124,
+            1.346,
+            1.195,
+            0.937
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 36.73,
+          "peak_temp_c": 22.37,
+          "max_voltage_v": 4.2491,
+          "cap_loss_pct": 0.00251,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.287,
+            1.144,
+            1.192,
+            0.923
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 37.09,
+          "peak_temp_c": 21.69,
+          "max_voltage_v": 4.2477,
+          "cap_loss_pct": 0.00248,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.233,
+            1.232,
+            1.122,
+            0.923
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 37.24,
+          "peak_temp_c": 21.77,
+          "max_voltage_v": 4.2473,
+          "cap_loss_pct": 0.00247,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.204,
+            1.205,
+            1.15,
+            0.928
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 37.44,
+          "peak_temp_c": 21.54,
+          "max_voltage_v": 4.2485,
+          "cap_loss_pct": 0.00246,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.089,
+            1.234,
+            1.199,
+            0.895
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 38.29,
+          "peak_temp_c": 21.85,
+          "max_voltage_v": 4.2426,
+          "cap_loss_pct": 0.00243,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.045,
+            1.176,
+            1.234,
+            0.927
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 38.7,
+          "peak_temp_c": 21.88,
+          "max_voltage_v": 4.2479,
+          "cap_loss_pct": 0.00241,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.085,
+            1.277,
+            0.954,
+            0.931
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 39.55,
+          "peak_temp_c": 21.82,
+          "max_voltage_v": 4.2497,
+          "cap_loss_pct": 0.00238,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.22,
+            1.02,
+            1.048,
+            0.909
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 40.07,
+          "peak_temp_c": 20.41,
+          "max_voltage_v": 4.2458,
+          "cap_loss_pct": 0.00235,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.046,
+            1.089,
+            1.13,
+            0.917
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 40.26,
+          "peak_temp_c": 21.01,
+          "max_voltage_v": 4.247,
+          "cap_loss_pct": 0.00234,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.257,
+            0.98,
+            0.999,
+            0.906
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 40.71,
+          "peak_temp_c": 20.35,
+          "max_voltage_v": 4.2458,
+          "cap_loss_pct": 0.00233,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.036,
+            1.134,
+            0.966,
+            0.907
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 41.41,
+          "peak_temp_c": 20.75,
+          "max_voltage_v": 4.2456,
+          "cap_loss_pct": 0.0023,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.055,
+            1.114,
+            0.942,
+            0.857
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 42.19,
+          "peak_temp_c": 20.64,
+          "max_voltage_v": 4.2377,
+          "cap_loss_pct": 0.00228,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.136,
+            0.98,
+            0.987,
+            0.814
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 42.96,
+          "peak_temp_c": 19.89,
+          "max_voltage_v": 4.2302,
+          "cap_loss_pct": 0.00226,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.18,
+            0.888,
+            0.943,
+            0.9
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 43.2,
+          "peak_temp_c": 19.91,
+          "max_voltage_v": 4.2453,
+          "cap_loss_pct": 0.00225,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.073,
+            0.929,
+            0.918,
+            0.91
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 43.78,
+          "peak_temp_c": 19.38,
+          "max_voltage_v": 4.2471,
+          "cap_loss_pct": 0.00222,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.029,
+            0.904,
+            0.947,
+            0.885
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 44.6,
+          "peak_temp_c": 19.43,
+          "max_voltage_v": 4.2428,
+          "cap_loss_pct": 0.0022,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.114,
+            0.84,
+            0.934,
+            0.823
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 45.61,
+          "peak_temp_c": 19.52,
+          "max_voltage_v": 4.2323,
+          "cap_loss_pct": 0.00219,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.03,
+            0.915,
+            0.87,
+            0.823
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 46.04,
+          "peak_temp_c": 19.23,
+          "max_voltage_v": 4.2323,
+          "cap_loss_pct": 0.00217,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.058,
+            0.938,
+            0.825,
+            0.709
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 47.71,
+          "peak_temp_c": 19.42,
+          "max_voltage_v": 4.2126,
+          "cap_loss_pct": 0.00216,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.117,
+            0.877,
+            0.765,
+            0.739
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 48.34,
+          "peak_temp_c": 19.53,
+          "max_voltage_v": 4.2184,
+          "cap_loss_pct": 0.00214,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.048,
+            0.89,
+            0.765,
+            0.746
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 48.73,
+          "peak_temp_c": 19.15,
+          "max_voltage_v": 4.2193,
+          "cap_loss_pct": 0.00213,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.035,
+            0.801,
+            0.791,
+            0.728
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 50.28,
+          "peak_temp_c": 19.07,
+          "max_voltage_v": 4.2162,
+          "cap_loss_pct": 0.00209,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.009,
+            0.848,
+            0.718,
+            0.664
+          ],
+          "t_amb_c": 15.0,
+          "charge_time_min": 52.12,
+          "peak_temp_c": 18.91,
+          "max_voltage_v": 4.2051,
+          "cap_loss_pct": 0.00207,
+          "feasible": true
+        }
+      ]
+    },
+    "25": {
+      "total_evaluated": 4050,
+      "feasible_count": 1464,
+      "feasible_rate_pct": 36.15,
+      "global_pareto_count": 56,
+      "fastest_feasible_min": 20.72,
+      "lowest_loss_pct": 0.00293,
+      "global_pareto_front": [
+        {
+          "c_rates": [
+            3.053,
+            2.513,
+            2.18,
+            1.135
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 20.72,
+          "peak_temp_c": 43.56,
+          "max_voltage_v": 4.2488,
+          "cap_loss_pct": 0.00665,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            3.056,
+            2.178,
+            2.277,
+            1.072
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 21.7,
+          "peak_temp_c": 42.65,
+          "max_voltage_v": 4.2412,
+          "cap_loss_pct": 0.00632,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.563,
+            2.336,
+            2.327,
+            1.09
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 21.86,
+          "peak_temp_c": 42.82,
+          "max_voltage_v": 4.2435,
+          "cap_loss_pct": 0.00606,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.324,
+            2.495,
+            2.279,
+            1.096
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 22.04,
+          "peak_temp_c": 42.79,
+          "max_voltage_v": 4.2441,
+          "cap_loss_pct": 0.00598,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.209,
+            2.265,
+            2.312,
+            1.096
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 22.79,
+          "peak_temp_c": 41.92,
+          "max_voltage_v": 4.2448,
+          "cap_loss_pct": 0.00566,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.78,
+            2.2,
+            1.626,
+            1.085
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 23.54,
+          "peak_temp_c": 40.73,
+          "max_voltage_v": 4.246,
+          "cap_loss_pct": 0.00565,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.33,
+            2.284,
+            2.118,
+            0.981
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 23.82,
+          "peak_temp_c": 41.1,
+          "max_voltage_v": 4.2297,
+          "cap_loss_pct": 0.00559,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.799,
+            1.948,
+            1.793,
+            1.046
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 24.01,
+          "peak_temp_c": 39.08,
+          "max_voltage_v": 4.2409,
+          "cap_loss_pct": 0.00551,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.634,
+            1.95,
+            1.985,
+            1.001
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 24.22,
+          "peak_temp_c": 39.5,
+          "max_voltage_v": 4.2336,
+          "cap_loss_pct": 0.00545,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.168,
+            2.164,
+            1.888,
+            1.032
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 24.51,
+          "peak_temp_c": 39.12,
+          "max_voltage_v": 4.2386,
+          "cap_loss_pct": 0.00523,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.15,
+            2.099,
+            1.835,
+            1.054
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 24.7,
+          "peak_temp_c": 38.58,
+          "max_voltage_v": 4.2417,
+          "cap_loss_pct": 0.00513,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.184,
+            2.103,
+            1.693,
+            1.041
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 25.1,
+          "peak_temp_c": 38.61,
+          "max_voltage_v": 4.2407,
+          "cap_loss_pct": 0.00507,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.934,
+            1.96,
+            1.97,
+            1.028
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 25.64,
+          "peak_temp_c": 38.55,
+          "max_voltage_v": 4.238,
+          "cap_loss_pct": 0.0049,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.297,
+            1.756,
+            1.602,
+            1.077
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 26.02,
+          "peak_temp_c": 36.58,
+          "max_voltage_v": 4.2468,
+          "cap_loss_pct": 0.00481,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.252,
+            1.66,
+            1.509,
+            1.084
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 26.8,
+          "peak_temp_c": 35.8,
+          "max_voltage_v": 4.2483,
+          "cap_loss_pct": 0.00465,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            2.024,
+            1.765,
+            1.57,
+            1.007
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 27.36,
+          "peak_temp_c": 36.04,
+          "max_voltage_v": 4.2373,
+          "cap_loss_pct": 0.00457,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.718,
+            1.808,
+            1.606,
+            1.016
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 28.06,
+          "peak_temp_c": 35.69,
+          "max_voltage_v": 4.2381,
+          "cap_loss_pct": 0.00441,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.972,
+            1.588,
+            1.583,
+            0.997
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 28.32,
+          "peak_temp_c": 35.09,
+          "max_voltage_v": 4.2358,
+          "cap_loss_pct": 0.0044,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.711,
+            1.864,
+            1.403,
+            1.036
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 28.52,
+          "peak_temp_c": 35.97,
+          "max_voltage_v": 4.2421,
+          "cap_loss_pct": 0.00435,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.548,
+            1.7,
+            1.576,
+            1.083
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 28.81,
+          "peak_temp_c": 34.98,
+          "max_voltage_v": 4.248,
+          "cap_loss_pct": 0.00422,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.701,
+            1.45,
+            1.394,
+            1.028
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 30.51,
+          "peak_temp_c": 33.27,
+          "max_voltage_v": 4.242,
+          "cap_loss_pct": 0.00403,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.673,
+            1.412,
+            1.474,
+            0.997
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 30.76,
+          "peak_temp_c": 33.6,
+          "max_voltage_v": 4.2373,
+          "cap_loss_pct": 0.00402,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.5,
+            1.686,
+            1.327,
+            0.938
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 31.49,
+          "peak_temp_c": 34.37,
+          "max_voltage_v": 4.2284,
+          "cap_loss_pct": 0.00401,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.543,
+            1.51,
+            1.331,
+            0.963
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 31.82,
+          "peak_temp_c": 33.34,
+          "max_voltage_v": 4.2323,
+          "cap_loss_pct": 0.00392,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.567,
+            1.456,
+            1.259,
+            1.024
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 31.83,
+          "peak_temp_c": 33.03,
+          "max_voltage_v": 4.2415,
+          "cap_loss_pct": 0.00389,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.334,
+            1.611,
+            1.231,
+            1.071
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 32.15,
+          "peak_temp_c": 33.56,
+          "max_voltage_v": 4.2483,
+          "cap_loss_pct": 0.00386,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.619,
+            1.338,
+            1.333,
+            0.904
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 33.07,
+          "peak_temp_c": 32.51,
+          "max_voltage_v": 4.224,
+          "cap_loss_pct": 0.00383,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.436,
+            1.571,
+            1.091,
+            1.007
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 33.15,
+          "peak_temp_c": 33.52,
+          "max_voltage_v": 4.2397,
+          "cap_loss_pct": 0.00381,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.562,
+            1.266,
+            1.199,
+            1.047
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 33.24,
+          "peak_temp_c": 31.76,
+          "max_voltage_v": 4.2455,
+          "cap_loss_pct": 0.00374,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.382,
+            1.371,
+            1.265,
+            1.021
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 33.35,
+          "peak_temp_c": 32.14,
+          "max_voltage_v": 4.2418,
+          "cap_loss_pct": 0.00372,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.326,
+            1.24,
+            1.325,
+            1.067
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 33.94,
+          "peak_temp_c": 31.96,
+          "max_voltage_v": 4.2484,
+          "cap_loss_pct": 0.00365,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.264,
+            1.303,
+            1.231,
+            1.02
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 34.82,
+          "peak_temp_c": 31.56,
+          "max_voltage_v": 4.2414,
+          "cap_loss_pct": 0.0036,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.341,
+            1.253,
+            1.12,
+            1.059
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 35.03,
+          "peak_temp_c": 31.31,
+          "max_voltage_v": 4.2481,
+          "cap_loss_pct": 0.00358,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.264,
+            1.2,
+            1.073,
+            1.044
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 36.5,
+          "peak_temp_c": 30.83,
+          "max_voltage_v": 4.2466,
+          "cap_loss_pct": 0.00348,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.183,
+            1.278,
+            1.057,
+            0.957
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 37.44,
+          "peak_temp_c": 31.2,
+          "max_voltage_v": 4.2334,
+          "cap_loss_pct": 0.00345,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.313,
+            1.103,
+            1.073,
+            0.981
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 37.59,
+          "peak_temp_c": 30.27,
+          "max_voltage_v": 4.2373,
+          "cap_loss_pct": 0.00343,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.265,
+            1.104,
+            1.044,
+            1.015
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 37.84,
+          "peak_temp_c": 30.22,
+          "max_voltage_v": 4.2425,
+          "cap_loss_pct": 0.0034,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.056,
+            1.154,
+            1.206,
+            1.008
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 38.16,
+          "peak_temp_c": 30.89,
+          "max_voltage_v": 4.2402,
+          "cap_loss_pct": 0.00339,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.128,
+            1.116,
+            1.167,
+            0.943
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 38.62,
+          "peak_temp_c": 30.63,
+          "max_voltage_v": 4.231,
+          "cap_loss_pct": 0.00337,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.245,
+            1.047,
+            0.992,
+            0.956
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 39.57,
+          "peak_temp_c": 29.82,
+          "max_voltage_v": 4.2335,
+          "cap_loss_pct": 0.00333,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.083,
+            1.166,
+            1.071,
+            0.866
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 40.15,
+          "peak_temp_c": 30.34,
+          "max_voltage_v": 4.2195,
+          "cap_loss_pct": 0.00332,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.138,
+            1.115,
+            1.001,
+            0.892
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 40.38,
+          "peak_temp_c": 30.1,
+          "max_voltage_v": 4.2238,
+          "cap_loss_pct": 0.00329,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.048,
+            1.097,
+            1.022,
+            0.977
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 40.4,
+          "peak_temp_c": 29.87,
+          "max_voltage_v": 4.2363,
+          "cap_loss_pct": 0.00327,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.001,
+            1.113,
+            1.06,
+            0.906
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 41.17,
+          "peak_temp_c": 29.96,
+          "max_voltage_v": 4.2262,
+          "cap_loss_pct": 0.00326,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.092,
+            1.095,
+            0.962,
+            0.862
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 41.74,
+          "peak_temp_c": 29.91,
+          "max_voltage_v": 4.2192,
+          "cap_loss_pct": 0.00324,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.173,
+            1.023,
+            0.879,
+            0.87
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 42.54,
+          "peak_temp_c": 29.57,
+          "max_voltage_v": 4.221,
+          "cap_loss_pct": 0.00321,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.098,
+            1.055,
+            0.885,
+            0.868
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 42.83,
+          "peak_temp_c": 29.67,
+          "max_voltage_v": 4.2204,
+          "cap_loss_pct": 0.00319,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.131,
+            0.906,
+            0.968,
+            0.906
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 43.07,
+          "peak_temp_c": 29.06,
+          "max_voltage_v": 4.2262,
+          "cap_loss_pct": 0.00317,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.026,
+            0.97,
+            0.935,
+            0.888
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 43.83,
+          "peak_temp_c": 29.05,
+          "max_voltage_v": 4.2234,
+          "cap_loss_pct": 0.00314,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.01,
+            0.877,
+            0.912,
+            0.911
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 45.3,
+          "peak_temp_c": 28.71,
+          "max_voltage_v": 4.2273,
+          "cap_loss_pct": 0.00309,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.089,
+            0.803,
+            0.898,
+            0.893
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 46.05,
+          "peak_temp_c": 28.84,
+          "max_voltage_v": 4.2246,
+          "cap_loss_pct": 0.00308,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.031,
+            0.803,
+            0.89,
+            0.841
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 47.38,
+          "peak_temp_c": 28.54,
+          "max_voltage_v": 4.2167,
+          "cap_loss_pct": 0.00303,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.029,
+            0.881,
+            0.823,
+            0.748
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 48.25,
+          "peak_temp_c": 28.54,
+          "max_voltage_v": 4.2027,
+          "cap_loss_pct": 0.00302,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.006,
+            0.909,
+            0.772,
+            0.735
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 49.0,
+          "peak_temp_c": 28.66,
+          "max_voltage_v": 4.2008,
+          "cap_loss_pct": 0.00301,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.079,
+            0.821,
+            0.797,
+            0.647
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 50.92,
+          "peak_temp_c": 28.79,
+          "max_voltage_v": 4.1869,
+          "cap_loss_pct": 0.00298,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.006,
+            0.864,
+            0.679,
+            0.613
+          ],
+          "t_amb_c": 25.0,
+          "charge_time_min": 53.73,
+          "peak_temp_c": 28.43,
+          "max_voltage_v": 4.1815,
+          "cap_loss_pct": 0.00293,
+          "feasible": true
+        }
+      ]
+    },
+    "35": {
+      "total_evaluated": 3900,
+      "feasible_count": 666,
+      "feasible_rate_pct": 17.08,
+      "global_pareto_count": 49,
+      "fastest_feasible_min": 26.19,
+      "lowest_loss_pct": 0.00407,
+      "global_pareto_front": [
+        {
+          "c_rates": [
+            2.111,
+            1.594,
+            1.64,
+            1.194
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 26.19,
+          "peak_temp_c": 44.59,
+          "max_voltage_v": 4.2457,
+          "cap_loss_pct": 0.00623,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.957,
+            1.787,
+            1.272,
+            1.191
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 27.45,
+          "peak_temp_c": 44.97,
+          "max_voltage_v": 4.2465,
+          "cap_loss_pct": 0.00604,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.447,
+            1.735,
+            1.662,
+            1.183
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 28.22,
+          "peak_temp_c": 44.48,
+          "max_voltage_v": 4.2442,
+          "cap_loss_pct": 0.0058,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.83,
+            1.447,
+            1.492,
+            1.196
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 28.4,
+          "peak_temp_c": 43.08,
+          "max_voltage_v": 4.2466,
+          "cap_loss_pct": 0.00574,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.635,
+            1.542,
+            1.56,
+            1.179
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 28.51,
+          "peak_temp_c": 43.56,
+          "max_voltage_v": 4.2447,
+          "cap_loss_pct": 0.00571,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.724,
+            1.58,
+            1.527,
+            0.945
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 29.93,
+          "peak_temp_c": 43.58,
+          "max_voltage_v": 4.214,
+          "cap_loss_pct": 0.00569,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.752,
+            1.404,
+            1.266,
+            1.205
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 29.95,
+          "peak_temp_c": 42.24,
+          "max_voltage_v": 4.2493,
+          "cap_loss_pct": 0.00551,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.353,
+            1.577,
+            1.413,
+            1.172
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 30.52,
+          "peak_temp_c": 42.63,
+          "max_voltage_v": 4.2443,
+          "cap_loss_pct": 0.00542,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.672,
+            1.441,
+            1.188,
+            1.124
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 31.07,
+          "peak_temp_c": 42.33,
+          "max_voltage_v": 4.2384,
+          "cap_loss_pct": 0.00539,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.46,
+            1.573,
+            1.225,
+            1.102
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 31.33,
+          "peak_temp_c": 42.73,
+          "max_voltage_v": 4.236,
+          "cap_loss_pct": 0.00535,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.355,
+            1.483,
+            1.417,
+            1.078
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 31.64,
+          "peak_temp_c": 42.4,
+          "max_voltage_v": 4.2318,
+          "cap_loss_pct": 0.0053,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.384,
+            1.384,
+            1.232,
+            1.175
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 32.29,
+          "peak_temp_c": 41.49,
+          "max_voltage_v": 4.2456,
+          "cap_loss_pct": 0.00517,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.404,
+            1.301,
+            1.391,
+            1.075
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 32.62,
+          "peak_temp_c": 41.8,
+          "max_voltage_v": 4.232,
+          "cap_loss_pct": 0.00516,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.246,
+            1.457,
+            1.345,
+            1.076
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 32.91,
+          "peak_temp_c": 41.87,
+          "max_voltage_v": 4.2317,
+          "cap_loss_pct": 0.00515,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.554,
+            1.176,
+            1.225,
+            1.151
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 33.08,
+          "peak_temp_c": 40.72,
+          "max_voltage_v": 4.2424,
+          "cap_loss_pct": 0.00511,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.537,
+            1.144,
+            1.238,
+            1.169
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 33.26,
+          "peak_temp_c": 40.69,
+          "max_voltage_v": 4.2454,
+          "cap_loss_pct": 0.00509,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.31,
+            1.422,
+            1.236,
+            0.967
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 34.17,
+          "peak_temp_c": 41.59,
+          "max_voltage_v": 4.2182,
+          "cap_loss_pct": 0.00506,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.418,
+            1.309,
+            1.099,
+            1.053
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 34.36,
+          "peak_temp_c": 41.1,
+          "max_voltage_v": 4.23,
+          "cap_loss_pct": 0.00501,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.045,
+            1.337,
+            1.341,
+            1.209
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 34.61,
+          "peak_temp_c": 41.4,
+          "max_voltage_v": 4.2499,
+          "cap_loss_pct": 0.00497,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.188,
+            1.383,
+            1.131,
+            1.094
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 34.96,
+          "peak_temp_c": 41.15,
+          "max_voltage_v": 4.2352,
+          "cap_loss_pct": 0.00494,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.357,
+            1.242,
+            1.203,
+            0.943
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 35.52,
+          "peak_temp_c": 40.66,
+          "max_voltage_v": 4.2152,
+          "cap_loss_pct": 0.00492,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.142,
+            1.393,
+            1.143,
+            1.044
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 35.61,
+          "peak_temp_c": 41.14,
+          "max_voltage_v": 4.2288,
+          "cap_loss_pct": 0.0049,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.096,
+            1.38,
+            1.127,
+            1.107
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 35.77,
+          "peak_temp_c": 40.99,
+          "max_voltage_v": 4.2374,
+          "cap_loss_pct": 0.00488,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.091,
+            1.173,
+            1.26,
+            1.186
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 35.95,
+          "peak_temp_c": 40.63,
+          "max_voltage_v": 4.2475,
+          "cap_loss_pct": 0.00482,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.09,
+            1.383,
+            1.114,
+            0.97
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 37.04,
+          "peak_temp_c": 40.99,
+          "max_voltage_v": 4.2188,
+          "cap_loss_pct": 0.00481,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.436,
+            1.124,
+            0.993,
+            0.95
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 37.54,
+          "peak_temp_c": 40.08,
+          "max_voltage_v": 4.2166,
+          "cap_loss_pct": 0.00479,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.132,
+            1.096,
+            1.186,
+            1.057
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 37.66,
+          "peak_temp_c": 40.09,
+          "max_voltage_v": 4.2302,
+          "cap_loss_pct": 0.0047,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.195,
+            1.218,
+            0.999,
+            0.928
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 38.59,
+          "peak_temp_c": 40.23,
+          "max_voltage_v": 4.2138,
+          "cap_loss_pct": 0.00468,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.166,
+            1.019,
+            1.091,
+            1.084
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 38.62,
+          "peak_temp_c": 39.59,
+          "max_voltage_v": 4.2347,
+          "cap_loss_pct": 0.00463,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.196,
+            1.121,
+            1.028,
+            0.881
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 39.7,
+          "peak_temp_c": 39.68,
+          "max_voltage_v": 4.2072,
+          "cap_loss_pct": 0.00461,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.162,
+            1.088,
+            1.029,
+            0.914
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 39.95,
+          "peak_temp_c": 39.44,
+          "max_voltage_v": 4.2117,
+          "cap_loss_pct": 0.00458,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.158,
+            0.998,
+            0.984,
+            0.939
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 41.11,
+          "peak_temp_c": 38.93,
+          "max_voltage_v": 4.2154,
+          "cap_loss_pct": 0.0045,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.111,
+            0.976,
+            1.065,
+            0.92
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 41.33,
+          "peak_temp_c": 39.23,
+          "max_voltage_v": 4.2123,
+          "cap_loss_pct": 0.00449,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.156,
+            1.006,
+            0.977,
+            0.856
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 42.01,
+          "peak_temp_c": 38.97,
+          "max_voltage_v": 4.2041,
+          "cap_loss_pct": 0.00447,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.026,
+            1.123,
+            0.911,
+            0.848
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 42.86,
+          "peak_temp_c": 39.47,
+          "max_voltage_v": 4.203,
+          "cap_loss_pct": 0.00444,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.127,
+            0.924,
+            0.938,
+            0.933
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 42.87,
+          "peak_temp_c": 38.6,
+          "max_voltage_v": 4.2147,
+          "cap_loss_pct": 0.00441,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.197,
+            0.9,
+            0.909,
+            0.876
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 43.53,
+          "peak_temp_c": 38.91,
+          "max_voltage_v": 4.207,
+          "cap_loss_pct": 0.0044,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.033,
+            0.965,
+            0.892,
+            0.879
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 44.36,
+          "peak_temp_c": 38.61,
+          "max_voltage_v": 4.2074,
+          "cap_loss_pct": 0.00434,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.034,
+            0.948,
+            0.882,
+            0.828
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 45.32,
+          "peak_temp_c": 38.51,
+          "max_voltage_v": 4.2,
+          "cap_loss_pct": 0.00431,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.11,
+            0.868,
+            0.864,
+            0.845
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 45.69,
+          "peak_temp_c": 38.51,
+          "max_voltage_v": 4.2027,
+          "cap_loss_pct": 0.0043,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.204,
+            0.803,
+            0.893,
+            0.732
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 47.25,
+          "peak_temp_c": 38.94,
+          "max_voltage_v": 4.1872,
+          "cap_loss_pct": 0.00429,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.109,
+            0.88,
+            0.789,
+            0.778
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 47.41,
+          "peak_temp_c": 38.5,
+          "max_voltage_v": 4.1932,
+          "cap_loss_pct": 0.00425,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.042,
+            0.854,
+            0.824,
+            0.806
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 47.62,
+          "peak_temp_c": 38.21,
+          "max_voltage_v": 4.1974,
+          "cap_loss_pct": 0.00422,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.067,
+            0.935,
+            0.808,
+            0.606
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 50.06,
+          "peak_temp_c": 38.47,
+          "max_voltage_v": 4.1691,
+          "cap_loss_pct": 0.00421,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.006,
+            0.879,
+            0.853,
+            0.637
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 50.24,
+          "peak_temp_c": 38.11,
+          "max_voltage_v": 4.1734,
+          "cap_loss_pct": 0.00417,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.034,
+            0.907,
+            0.725,
+            0.654
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 50.99,
+          "peak_temp_c": 38.29,
+          "max_voltage_v": 4.176,
+          "cap_loss_pct": 0.00416,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.043,
+            0.83,
+            0.769,
+            0.635
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 51.81,
+          "peak_temp_c": 38.21,
+          "max_voltage_v": 4.1733,
+          "cap_loss_pct": 0.00413,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.029,
+            0.887,
+            0.683,
+            0.642
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 52.36,
+          "peak_temp_c": 38.17,
+          "max_voltage_v": 4.1746,
+          "cap_loss_pct": 0.00412,
+          "feasible": true
+        },
+        {
+          "c_rates": [
+            1.025,
+            0.803,
+            0.671,
+            0.664
+          ],
+          "t_amb_c": 35.0,
+          "charge_time_min": 53.6,
+          "peak_temp_c": 38.12,
+          "max_voltage_v": 4.1778,
+          "cap_loss_pct": 0.00407,
+          "feasible": true
+        }
+      ]
+    }
+  }
+}
